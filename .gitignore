@@ -27,3 +27,6 @@ yarn-error.log*
 
 # .env
 
+# CVs subidos por candidatos (datos sensibles)
+backend/uploads/
+

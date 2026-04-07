@@ -1,11 +1,18 @@
 import request from 'supertest';
 import { app } from '../index';
-import { Request, Response, NextFunction } from 'express'; // Import the necessary types
 
 describe('GET /', () => {
-    it('responds with Hello World!', async () => {
-        const response = await request(app).get('/');
-        expect(response.statusCode).toBe(200);
-        expect(response.text).toBe('Hello World!');
-    });
+  it('responde con saludo LTI', async () => {
+    const response = await request(app).get('/');
+    expect(response.statusCode).toBe(200);
+    expect(response.text).toBe('Hola LTI!');
+  });
+});
+
+describe('GET /api/hello', () => {
+  it('devuelve JSON con mensaje', async () => {
+    const response = await request(app).get('/api/hello');
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toEqual({ message: 'Hola LTI!' });
+  });
 });
